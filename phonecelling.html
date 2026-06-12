@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <title>Telefon Satışı</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    body {
+     transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+
+    .container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .product {
+      background: white;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      padding: 15px;
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #eee;
+      border-radius: 8px;
+    }
+
+    .model-name {
+      font-weight: bold;
+      font-size: 18px;
+      margin: 10px 0 5px;
+    }
+
+    .price {
+      color: green;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .details {
+      display: none;
+      font-size: 14px;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .toggle-btn {
+      background: #007BFF;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .toggle-btn:hover {
+      background: #0056b3;
+    }
+
+    .sort-buttons {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .sort-buttons button {
+      background: #444;
+      color: white;
+      padding: 8px 16px;
+      margin: 0 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .sort-buttons button:hover {
+      background: #222;
+    }
+    body.dark {
+     background-color: #121212;
+     color: #ffffff;
+}
+
+    body.dark .mehsul {
+      background-color: #1e1e1e;
+      color: #ffffff;
+      border-color: #444;
+}
+
+  </style>
+</head>
+<body>
+
+
+<h1 style="text-align:center;">Telefon Satışı Səhifəsi</h1>
+
+<div class="sort-buttons">
+  <button onclick="sortProducts('desc')">Bahadan Ucuza</button>
+  <button onclick="sortProducts('asc')">Ucuzdan Bahaya</button>
+</div>
+   <input type="text" id="search-input" placeholder="Model adı ilə axtar..." oninput="filterProducts()" style="padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 20px;">
+<div style="text-align:center; margin-bottom: 20px;">
+   <input type="number" id="min-price" placeholder="Minimum qiymət" style="padding: 10px; width: 140px; border-radius: 5px; border: 1px solid #ccc; margin-right: 10px;" oninput="filterProducts()">
+   <input type="number" id="max-price" placeholder="Maksimum qiymət" style="padding: 10px; width: 140px; border-radius: 5px; border: 1px solid #ccc;" oninput="filterProducts()">
+</div>
+
+  
+   <button onclick="toggleDarkMode()">🌙 Qaranlıq Rejim</button>
+
+
+
+<div class="container" id="product-container">
+
+  
+  <div class="product">
+    <img src="https://storage.irshad.az/products/resized/u9ahAUQ60alkvD7VbmdUrBQrBBFra2jzJcr1ytth.webp" alt="Samsung a36">
+    <div class="model-name">Samsung a36</div>
+    <div class="price">Qiymət: 799.99 AZN</div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 5000 mAh</p>
+      <p><strong>Yaddaş:</strong> 256 GB</p>
+      <p><strong>Prosessor:</strong> Snapdragon 6 Gen 3</p>
+      <p><strong>Əməliyyat Sistemi:</strong> Android</p>
+    </div>
+  </div>
+
+    <!-- Məhsul 2 -->
+  <div class="product">
+    <img src="https://storage.irshad.az/products/103164/a366-8-0.png" alt="Model 2 şəkli">
+    <div class="model-name">Samsung a56</div>
+    <div class="price">Qiymət: 969.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong>5000 Mah</p>
+      <p><strong>Yaddaş:</strong> 256 GB</p>
+      <p><strong>Prosessor:</strong> Exynos 1580</p>
+      <p><strong>Əməliyyat Sistemi:</strong> Android</p>
+    </div>
+  </div>
+
+  <!-- Məhsul 3 -->
+  <div class="product">
+    <img src="https://storage.irshad.az/products/resized/eCjEQo5TTV6MsutBJuzK3zeQqzLsjSM34TVR2Nxs.webp" alt="Model 3 şəkli">
+    <div class="model-name">Samsung S25 Ultra</div>
+    <div class="price">Qiymət: 2699.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 5000 Mah</p>
+      <p><strong>Yaddaş:</strong> 256 GB</p>
+      <p><strong>Prosessor:</strong>Snapdragon 8 elite</p>
+      <p><strong>Əməliyyat Sistemi:</strong> Android</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/102635/s25-3-0.png" alt="Model 3 şəkli">
+    <div class="model-name">Samsung S25 Plus</div>
+    <div class="price">Qiymət: 2099 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 4900 Mah</p>
+      <p><strong>Yaddaş:</strong> 256 GB</p>
+      <p><strong>Prosessor:</strong> Snapdragon 8 elite</p>
+      <p><strong>Əməliyyat Sistemi:</strong> Android</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/resized/Yaker3e30YJD60nKEOd10SsGBghnYNm8mirbWI0Z.webp" alt="Model 3 şəkli">
+    <div class="model-name">Samsung Galaxy S25</div>
+    <div class="price">Qiymət: 1699.99 AZN</div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 4000 Mah</p>
+      <p><strong>Yaddaş:</strong> 256 GB</p>
+      <p><strong>Prosessor:</strong> Snapdragon 8 elitez</p>
+      <p><strong>Əməliyyat Sistemi:</strong> Android</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/95156/xiaomi-14-ultra-9.png" alt="Model 6 şəkli">
+    <div class="model-name">Xiaomi 14 Ultra </div>
+    <div class="price">Qiymət:2699.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 5000Mah</p>
+      <p><strong>Yaddaş:</strong> 512 GB</p>
+      <p><strong>Prosessor:</strong>Snapdragon 8 gen 3</p>
+      <p><strong>Əməliyyat Sistemi:</strong> Androıd</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/99643/16-pro.png" alt="Model 7 şəkli">
+    <div class="model-name">iPhone 16 Pro</div>
+    <div class="price">Qiymət:2649.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 3582 Mah</p>
+      <p><strong>Yaddaş:</strong> 128 GB</p>
+      <p><strong>Prosessor:</strong> A18 Pro Bionic</p>
+      <p><strong>Əməliyyat Sistemi:</strong> IOS</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/99687/16-pro-8-3.png" alt="Model 8 şəkli">
+    <div class="model-name">iPhone 16 Pro Max</div>
+    <div class="price">Qiymət:3199.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 4685Mah</p>
+      <p><strong>Yaddaş:</strong> 256 GB</p>
+      <p><strong>Prosessor:</strong>  A18 Pro Bionic</p>
+      <p><strong>Əməliyyat Sistemi:</strong>IOS</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/99525/fas-0.png" alt="Model 9 şəkli">
+    <div class="model-name">iPhone 16</div>
+    <div class="price">Qiymət: 2039.99 AZN</div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 3561Mah</p>
+      <p><strong>Yaddaş:</strong> 128 GB</p>
+      <p><strong>Prosessor:</strong> A18 Bionic</p>
+      <p><strong>Əməliyyat Sistemi:</strong> IOS</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/94614/magic-6-pro-epi-green-11.png" alt="Model 10 şəkli">
+    <div class="model-name">HONOR Magic6 Pro</div>
+    <div class="price">Qiymət:1899.99 AZN</div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong>  5600Mah</p>
+      <p><strong>Yaddaş:</strong> 512 GB</p>
+      <p><strong>Prosessor:</strong> Snapdragon 8 gen 3</p>
+      <p><strong>Əməliyyat Sistemi:</strong>Android</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/103095/new-project-1-3.png" alt="Model 11 şəkli">
+    <div class="model-name">Xiaomi 15</div>
+    <div class="price">Qiymət:1999.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong>  5240Mah</p>
+      <p><strong>Yaddaş:</strong> 512 GB</p>
+      <p><strong>Prosessor:</strong> Snapdragon 8 elite</p>
+      <p><strong>Əməliyyat Sistemi:</strong>Android</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/88264/iphone-15-blue-3-1.png" alt="Model 12 şəkli">
+    <div class="model-name">iPhone 15</div>
+    <div class="price">Qiymət:1739.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong>  3349Mah</p>
+      <p><strong>Yaddaş:</strong> 128 GB</p>
+      <p><strong>Prosessor:</strong> Apple A16 Bionic </p>
+      <p><strong>Əməliyyat Sistemi:</strong> IOS</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/100146/xiaomi-14t-12-gb-3.png" alt="Model 13 şəkli">
+    <div class="model-name">Xiaomi 14T Pro </div>
+    <div class="price">Qiymət:1499.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 5000Mah</p>
+      <p><strong>Yaddaş:</strong> 512 GB</p>
+      <p><strong>Prosessor:</strong> Mediatek Dimensity 9300+</p>
+      <p><strong>Əməliyyat Sistemi:</strong> Android</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/80293/14-midn.jpg" alt="Model 14 şəkli">
+    <div class="model-name">iPhone 14</div>
+    <div class="price">Qiymət:1449.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong>3279Mah</p>
+      <p><strong>Yaddaş:</strong>128 GB</p>
+      <p><strong>Prosessor:</strong> : Apple A15 Bionic</p>
+      <p><strong>Əməliyyat Sistemi:</strong>IOS</p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://storage.irshad.az/products/100580/new-project-23-0.png" alt="Model 15 şəkli">
+    <div class="model-name">Samsung Galaxy S24 FE</div>
+    <div class="price">Qiymət:1449.99 AZN </div>
+    <button class="toggle-btn" onclick="toggleDetails(this)">Daha ətraflı</button>
+    <div class="details">
+      <p><strong>Batareya:</strong> 4700Mah</p>
+      <p><strong>Yaddaş:</strong> 256 GB</p>
+      <p><strong>Prosessor:</strong> Exynos 2400e </p>
+      <p><strong>Əməliyyat Sistemi:</strong> Android</p>
+    </div>
+  </div>
+
+
+
+
+</div>
+
+<script>
+  function toggleDetails(button) {
+    const allDetails = document.querySelectorAll('.details');
+    const allButtons = document.querySelectorAll('.toggle-btn');
+
+    allDetails.forEach((detail, index) => {
+      if (detail !== button.nextElementSibling) {
+        detail.style.display = "none";
+        allButtons[index].innerText = "Daha ətraflı";
+      }
+    });
+
+    const details = button.nextElementSibling;
+    if (details.style.display === "block") {
+      details.style.display = "none";
+      button.innerText = "Daha ətraflı";
+    } else {
+      details.style.display = "block";
+      button.innerText = "Bağla";
+    }
+  }
+
+  function sortProducts(order) {
+    const container = document.getElementById('product-container');
+    const products = Array.from(container.querySelectorAll('.product'));
+
+    products.sort((a, b) => {
+      const priceA = parseFloat(a.querySelector('.price').innerText.replace(/[^\d.]/g, '')) || 0;
+      const priceB = parseFloat(b.querySelector('.price').innerText.replace(/[^\d.]/g, '')) || 0;
+      return order === 'asc' ? priceA - priceB : priceB - priceA;
+    });
+
+    products.forEach(product => container.appendChild(product));
+  }
+
+  function filterProducts() {
+  const query = document.getElementById('search-input').value.toLowerCase();
+  const minPrice = parseFloat(document.getElementById('min-price').value) || 0;
+  const maxPrice = parseFloat(document.getElementById('max-price').value) || Infinity;
+  const products = document.querySelectorAll('.product');
+
+  products.forEach(product => {
+    const modelName = product.querySelector('.model-name').innerText.toLowerCase();
+    const priceText = product.querySelector('.price').innerText;
+    const price = parseFloat(priceText.replace(/[^\d.]/g, '')) || 0;
+
+    const matchesModel = modelName.includes(query);
+    const matchesPrice = price >= minPrice && price <= maxPrice;
+
+    product.style.display = (matchesModel && matchesPrice) ? "block" : "none";
+  });
+}
+
+  function toggleDarkMode() {
+  document.body.classList.toggle('dark');
+}
+
+</script>
+
+
+
+</body>
+</html>
